@@ -1,9 +1,11 @@
-from fastapi import APIRouter, HTTPException, status
-from database.connection import Database
-from models.users import User, UserSignIn
+from fastapi import APIRouter, HTTPException
+
+from app.database.connection import Database
+from app.models.users import User, UserSignIn
 
 user_router = APIRouter(tags=["User"])
 user_database = Database(User)
+
 
 @user_router.post("/signup")
 async def sign_user_up(user: User) -> dict:
@@ -12,6 +14,7 @@ async def sign_user_up(user: User) -> dict:
         raise HTTPException(status_code=409, detail="Пользователь уже существует!")
     await user_database.save(user)
     return {"message": "Пользователь Искандера зарегистрирован!"}
+
 
 @user_router.post("/signin")
 async def sign_user_in(user: UserSignIn) -> dict:

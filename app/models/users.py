@@ -1,7 +1,9 @@
 from beanie import Document, Link
 from pydantic import BaseModel, EmailStr
 from typing import Optional, List
-from models.events import Event
+
+from app.models.events import Event
+
 
 class User(Document):
     email: EmailStr
@@ -10,6 +12,7 @@ class User(Document):
 
     class Settings:
         name = "users"
+
 
 class UserSignIn(BaseModel):
     email: EmailStr

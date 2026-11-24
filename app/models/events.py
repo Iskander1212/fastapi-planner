@@ -2,6 +2,7 @@ from beanie import Document
 from pydantic import BaseModel
 from typing import Optional, List
 
+
 class Event(Document):
     title: str
     image: str
@@ -11,6 +12,7 @@ class Event(Document):
 
     class Settings:
         name = "events"
+
 
 class EventUpdate(BaseModel):
     title: Optional[str] = None
