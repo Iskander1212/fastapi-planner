@@ -1,7 +1,10 @@
 venv/
+.venv/
 __pycache__/
 *.py[cod]
 .env
+.env.prod
+.pytest_cache/
+.coverage
+htmlcov/
 store/
-*.db
-.venv/

@@ -1,14 +1,9 @@
-"""Entry point.
-
-Run from the project root (~/planner):
-    python main.py
-or:
-    uvicorn app.main:app --host 0.0.0.0 --port 8080 --reload
-"""
+import os
 import uvicorn
 
 from app.config import HOST, PORT
 from app.main import app
 
 if __name__ == "__main__":
-    uvicorn.run("app.main:app", host=HOST, port=PORT, reload=True)
+    use_reload = os.getenv("RELOAD", "false").lower() == "true"
+    uvicorn.run("app.main:app", host=HOST, port=PORT, reload=use_reload)
