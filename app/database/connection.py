@@ -8,6 +8,12 @@ from app.models.users import User
 
 
 async def init_db():
+    """Connect to MongoDB and initialise Beanie with all document models.
+
+    Uses Beanie's connection_string form: the URL comes from config
+    (environment variable DATABASE_URL), so this module does not need
+    to know how the client is constructed.
+    """
     await init_beanie(
         connection_string=DATABASE_URL,
         document_models=[Event, User],
@@ -15,6 +21,8 @@ async def init_db():
 
 
 class Database:
+    """Generic async CRUD wrapper for a Beanie document model."""
+
     def __init__(self, model):
         self.model = model
 
@@ -29,6 +37,7 @@ class Database:
         return await self.model.find_all().to_list()
 
     async def update(self, id: PydanticObjectId, body: BaseModel) -> Any:
+        # Pydantic v2: model_dump(); fallback for v1: dict()
         if hasattr(body, "model_dump"):
             des_body = body.model_dump()
         else:

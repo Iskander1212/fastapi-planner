@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Planner Искандера{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f4f7fb;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .navbar-planner {
+            background: linear-gradient(90deg, #0d6efd 0%, #0a58ca 100%);
+        }
+        .card {
+            border: 1px solid #e3e8ef;
+            border-radius: 12px;
+        }
+        .event-card {
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .event-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(13, 110, 253, 0.08);
+        }
+        .tag-badge {
+            background-color: #e7f1ff;
+            color: #0a58ca;
+            font-weight: 500;
+        }
+        footer {
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-planner shadow-sm mb-4 py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-4" href="/ui/events">Planner Искандера</a>
+            <div class="d-flex gap-2">
+                <a class="btn btn-sm {% if active_page == 'events' %}btn-light text-primary fw-semibold{% else %}btn-outline-light{% endif %}" href="/ui/events">События</a>
+                <a class="btn btn-sm {% if active_page == 'signup' %}btn-light text-primary fw-semibold{% else %}btn-outline-light{% endif %}" href="/ui/signup">Регистрация</a>
+                <a class="btn btn-sm {% if active_page == 'signin' %}btn-light text-primary fw-semibold{% else %}btn-outline-light{% endif %}" href="/ui/signin">Вход</a>
+                <a class="btn btn-sm btn-outline-light" href="/docs">Swagger API</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mb-5">
+        {% if flash %}
+        <div class="alert alert-{{ flash[0] }} shadow-sm mb-4" role="alert">
+            {{ flash[1] }}
+        </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="bg-white border-top py-3 text-center text-muted small">
+        <div class="container">
+            FastAPI + MongoDB (Beanie) + Jinja2 UI &middot; Заманов И. А., гр. ИВТ-ПО-401Б
+        </div>
+    </footer>
+</body>
+</html>

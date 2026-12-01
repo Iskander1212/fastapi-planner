@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}{{ event.title }} — Planner Искандера{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+    <a href="/ui/events" class="btn btn-sm btn-outline-secondary">&larr; Назад ко всем событиям</a>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card shadow-sm p-4 h-100">
+            <span class="text-muted small mb-1">MongoDB ObjectId: <code>{{ event.id }}</code></span>
+            <h3 class="fw-bold text-primary mb-2">{{ event.title }}</h3>
+            <p class="mb-3"><strong>Локация:</strong> {{ event.location }}</p>
+
+            <div class="p-3 bg-light rounded mb-3">
+                <div class="small text-muted mb-1">Описание события:</div>
+                <div>{{ event.description }}</div>
+            </div>
+
+            <div class="mb-3">
+                <strong class="d-block mb-1">Теги:</strong>
+                {% if event.tags %}
+                    {% for tag in event.tags %}
+                    <span class="badge tag-badge rounded-pill me-1">#{{ tag }}</span>
+                    {% endfor %}
+                {% else %}
+                    <span class="text-muted small">Теги не указаны</span>
+                {% endif %}
+            </div>
+
+            <div class="mb-4 small text-muted">
+                <strong>Изображение:</strong> <code>{{ event.image }}</code>
+            </div>
+
+            <form method="post" action="/ui/events/{{ event.id }}/delete" class="mt-auto">
+                <button type="submit" class="btn btn-outline-danger w-100">Удалить событие из MongoDB</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card shadow-sm p-4">
+            <h4 class="fw-bold mb-3">Редактировать событие</h4>
+            <form method="post" action="/ui/events/{{ event.id }}/edit">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Название</label>
+                    <input type="text" name="title" class="form-control" value="{{ event.title }}" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Локация</label>
+                    <input type="text" name="location" class="form-control" value="{{ event.location }}" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Теги (через запятую)</label>
+                    <input type="text" name="tags" class="form-control" value="{{ event.tags | join(', ') }}">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Ссылка на изображение</label>
+                    <input type="text" name="image" class="form-control" value="{{ event.image }}">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Описание</label>
+                    <textarea name="description" rows="3" class="form-control" required>{{ event.description }}</textarea>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 fw-semibold">Сохранить изменения</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

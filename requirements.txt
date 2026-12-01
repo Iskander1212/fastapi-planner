@@ -6,3 +6,5 @@ pymongo
 pydantic[email]
 email-validator
 python-dotenv
+jinja2
+python-multipart

@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}События — Planner Искандера{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="card shadow-sm p-4">
+            <h4 class="mb-3 fw-bold text-primary">Добавить событие</h4>
+            <form method="post" action="/ui/events">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Название события</label>
+                    <input type="text" name="title" class="form-control" placeholder="Например: Защита ПЗ №10 по FastAPI" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Локация</label>
+                    <input type="text" name="location" class="form-control" placeholder="Уфа, УУНиТ, корп. 6" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Теги (через запятую)</label>
+                    <input type="text" name="tags" class="form-control" placeholder="fastapi, jinja2, mongodb">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Ссылка на изображение</label>
+                    <input type="text" name="image" class="form-control" value="https://planner.ru/banner.png">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Описание</label>
+                    <textarea name="description" rows="3" class="form-control" placeholder="Краткое описание мероприятия..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 fw-semibold">Создать событие</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="mb-0 fw-bold">Запланированные события</h4>
+            <span class="badge bg-primary rounded-pill fs-6">{{ events | length }}</span>
+        </div>
+
+        {% if events %}
+            {% for event in events %}
+            <article class="card event-card shadow-sm p-3 mb-3">
+                <div class="d-flex justify-content-between align-items-start gap-2">
+                    <div>
+                        <h5 class="mb-1 fw-bold">
+                            <a href="/ui/events/{{ event.id }}" class="text-decoration-none text-dark">
+                                {{ loop.index }}. {{ event.title }}
+                            </a>
+                        </h5>
+                        <div class="text-muted small mb-2">Локация: <strong>{{ event.location }}</strong></div>
+                    </div>
+                    <span class="badge bg-light text-secondary border">ID: {{ (event.id | string)[-6:] }}</span>
+                </div>
+
+                <p class="mb-2 text-secondary">{{ event.description }}</p>
+
+                {% if event.tags %}
+                <div class="d-flex flex-wrap gap-1 mb-3">
+                    {% for tag in event.tags %}
+                    <span class="badge tag-badge rounded-pill">#{{ tag }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <div class="d-flex gap-2">
+                    <a href="/ui/events/{{ event.id }}" class="btn btn-sm btn-outline-primary">Открыть / Изменить</a>
+                    <form method="post" action="/ui/events/{{ event.id }}/delete" class="m-0">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Удалить</button>
+                    </form>
+                </div>
+            </article>
+            {% endfor %}
+        {% else %}
+            <div class="card shadow-sm p-5 text-center text-muted">
+                <h5 class="fw-semibold mb-2">Список событий пуст</h5>
+                <p class="mb-0">Создайте первое событие с помощью формы слева — оно сразу сохранится в MongoDB.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
