@@ -1,5 +1,7 @@
-import pytest
+"""Тесты CRUD-маршрутов событий (/event/*)."""
 import httpx
+import pytest
+
 from app.models.events import Event
 
 

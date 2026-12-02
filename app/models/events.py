@@ -1,14 +1,18 @@
+"""Модель события и схема HTML-формы (ПЗ №10)."""
+from typing import List, Optional
+
 from beanie import Document
 from fastapi import Form
 from pydantic import BaseModel
-from typing import Optional, List
+
+DEFAULT_IMAGE = "https://placehold.co/600x320/0d6efd/ffffff?text=Planner+Event"
 
 
 class Event(Document):
     title: str
-    image: str
+    image: str = DEFAULT_IMAGE
     description: str
-    tags: List[str]
+    tags: List[str] = []
     location: str
 
     class Settings:
@@ -24,10 +28,16 @@ class EventUpdate(BaseModel):
 
 
 class EventForm(BaseModel):
+    """Форма создания и редактирования события.
+
+    Метод as_form() принимает данные POST-формы (fastapi.Form) и разбирает
+    строку тегов «a, b, c» в список.
+    """
+
     title: str
-    image: str
+    image: str = DEFAULT_IMAGE
     description: str
-    tags: List[str]
+    tags: List[str] = []
     location: str
 
     @classmethod
@@ -37,10 +47,10 @@ class EventForm(BaseModel):
         location: str = Form(...),
         description: str = Form(...),
         tags: str = Form(""),
-        image: str = Form("https://placehold.co/600x320/0d6efd/ffffff?text=Planner+Event"),
+        image: str = Form(DEFAULT_IMAGE),
     ) -> "EventForm":
         parsed_tags = [t.strip() for t in tags.split(",") if t.strip()]
-        clean_image = image.strip() or "https://placehold.co/600x320/0d6efd/ffffff?text=Planner+Event"
+        clean_image = image.strip() or DEFAULT_IMAGE
         return cls(
             title=title.strip(),
             image=clean_image,

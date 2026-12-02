@@ -1,5 +1,6 @@
-import pytest
+"""Тесты маршрутов пользователей (/user/*)."""
 import httpx
+import pytest
 
 
 @pytest.mark.asyncio
@@ -18,9 +19,9 @@ async def test_sign_user_in(default_client: httpx.AsyncClient) -> None:
     payload = {"email": "login@planner.ru", "password": "testpassword123"}
     await default_client.post("/user/signup", json=payload)
 
-    ok_resp = await default_client.post("/user/signin", json=payload)
-    assert ok_resp.status_code == 200
-    assert ok_resp.json() == {"message": "Вход выполнен успешно!"}
+    ok = await default_client.post("/user/signin", json=payload)
+    assert ok.status_code == 200
+    assert ok.json() == {"message": "Вход выполнен успешно!"}
 
     bad_pw = await default_client.post(
         "/user/signin", json={"email": "login@planner.ru", "password": "wrong"}

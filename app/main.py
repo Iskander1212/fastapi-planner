@@ -24,9 +24,9 @@ def create_app() -> FastAPI:
         lifespan=lifespan,
     )
 
-    app.include_router(web_router)
     app.include_router(user_router, prefix="/user")
     app.include_router(event_router, prefix="/event")
+    app.include_router(web_router, prefix="/ui")     # Jinja2 UI (ПЗ №10)
 
     @app.get("/")
     async def home():

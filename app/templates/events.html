@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}События — Planner Искандера{% endblock %}
+{% block title %}События — Planner{% endblock %}
 
 {% block content %}
 <div class="row g-4">
@@ -10,7 +10,7 @@
             <form method="post" action="/ui/events">
                 <div class="mb-3">
                     <label class="form-label fw-semibold">Название события</label>
-                    <input type="text" name="title" class="form-control" placeholder="Например: Защита ПЗ №10 по FastAPI" required>
+                    <input type="text" name="title" class="form-control" placeholder="Например: Защита ПЗ №10" required>
                 </div>
                 <div class="mb-3">
                     <label class="form-label fw-semibold">Локация</label>
@@ -22,7 +22,7 @@
                 </div>
                 <div class="mb-3">
                     <label class="form-label fw-semibold">Ссылка на изображение</label>
-                    <input type="text" name="image" class="form-control" value="https://planner.ru/banner.png">
+                    <input type="text" name="image" class="form-control" value="https://placehold.co/600x320/0d6efd/ffffff?text=Planner+Event">
                 </div>
                 <div class="mb-3">
                     <label class="form-label fw-semibold">Описание</label>

@@ -1,34 +1,20 @@
-import asyncio
-from typing import Any, List
 from beanie import init_beanie, PydanticObjectId
-from motor.motor_asyncio import AsyncIOMotorClient
 from pydantic import BaseModel
+from typing import Any, List
 
 from app.config import DATABASE_URL
 from app.models.events import Event
 from app.models.users import User
 
 
-async def init_db() -> None:
-    """Connect to MongoDB (with startup retries for Docker Compose) and init Beanie."""
-    for attempt in range(10):
-        try:
-            client = AsyncIOMotorClient(DATABASE_URL, serverSelectionTimeoutMS=2000)
-            await client.admin.command("ping")
-            await init_beanie(
-                database=client.get_default_database(),
-                document_models=[Event, User],
-            )
-            return
-        except Exception:
-            if attempt == 9:
-                raise
-            await asyncio.sleep(1)
+async def init_db():
+    await init_beanie(
+        connection_string=DATABASE_URL,
+        document_models=[Event, User],
+    )
 
 
 class Database:
-    """Generic async CRUD wrapper for a Beanie document model."""
-
     def __init__(self, model):
         self.model = model
 
@@ -43,14 +29,17 @@ class Database:
         return await self.model.find_all().to_list()
 
     async def update(self, id: PydanticObjectId, body: BaseModel) -> Any:
-        des_body = body.model_dump() if hasattr(body, "model_dump") else body.dict()
+        if hasattr(body, "model_dump"):
+            des_body = body.model_dump()
+        else:
+            des_body = body.dict()
         des_body = {k: v for k, v in des_body.items() if v is not None}
+        update_query = {"$set": {field: value for field, value in des_body.items()}}
         doc = await self.get(id)
         if not doc:
             return False
-        if des_body:
-            await doc.update({"$set": des_body})
-        return await self.get(id)
+        await doc.update(update_query)
+        return doc
 
     async def delete(self, id: PydanticObjectId) -> bool:
         doc = await self.get(id)
