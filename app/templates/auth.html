@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}{% if mode == 'signup' %}Регистрация{% else %}Вход{% endif %} — Planner{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm p-4">
+            <h4 class="fw-bold text-primary mb-3">
+                {% if mode == 'signup' %}Регистрация пользователя{% else %}Вход в систему{% endif %}
+            </h4>
+
+            {% if error %}
+            <div class="alert alert-danger py-2" role="alert">{{ error }}</div>
+            {% endif %}
+
+            <form method="post" action="{% if mode == 'signup' %}/ui/signup{% else %}/ui/signin{% endif %}">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Электронная почта</label>
+                    <input type="email" name="email" class="form-control" value="{{ email or '' }}" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Пароль</label>
+                    <input type="password" name="password" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 fw-semibold">
+                    {% if mode == 'signup' %}Зарегистрироваться{% else %}Войти{% endif %}
+                </button>
+            </form>
+
+            <div class="text-center mt-3 small">
+                {% if mode == 'signup' %}
+                Уже есть аккаунт? <a href="/ui/signin">Войти</a>
+                {% else %}
+                Нет аккаунта? <a href="/ui/signup">Зарегистрироваться</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
