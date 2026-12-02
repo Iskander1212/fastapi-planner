@@ -1,5 +1,20 @@
-.env
-iskander_planner.db
+Добавление venv/ и store/ в .gitignore
+
+# Виртуальные окружения и кэши Python
+venv/
 __pycache__/
+*.pyc
+
+# Локальные переменные окружения
+.env
+
+# Каталог данных локального mongod (сотни мегабайт)
+store/
+
+# Локальные файлы SQLite
+*.db
+
+# Отчёт покрытия coverage.py
 htmlcov/
+coverage.xml
 .pytest_cache/
