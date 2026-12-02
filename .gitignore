@@ -1,6 +1,5 @@
-venv/
-__pycache__/
-*.pyc
 .env
-store/
-*.db
+iskander_planner.db
+__pycache__/
+htmlcov/
+.pytest_cache/
